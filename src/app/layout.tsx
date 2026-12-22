@@ -38,6 +38,13 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3939531187802459"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body>
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-T1G5XL3ZDE" strategy="afterInteractive" />
         <Script id="gtag-init" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-T1G5XL3ZDE');`}</Script>
