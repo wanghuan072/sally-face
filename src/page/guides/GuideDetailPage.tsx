@@ -1,3 +1,5 @@
+import { mobileNotes } from "@/data/game/mobile";
+import field from "@/style/common/field-notes.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import { AuthorByline } from "@/components/common/AuthorByline";
@@ -17,6 +19,7 @@ import styles from "@/style/page/guides/guides.module.css";
 export default function GuideDetailPage({ guide }: { guide: Guide }) {
   const path = `/guides/${guide.slug}`;
   const chapter = getEpisodeBySlug(guide.chapterSlug);
+  const mobile = chapter && mobileNotes[chapter.number];
   const chapterAchievements = chapter ? getAchievementsByEpisode(chapter.number) : [];
   const routeMistakes = [...new Set([...guide.mistakes, ...(chapter?.walkthroughMistakes ?? [])])];
   const chapterCast = chapter ? getCharactersBySlugs(chapter.characters) : [];
@@ -40,6 +43,15 @@ export default function GuideDetailPage({ guide }: { guide: Guide }) {
         })}</div> : null}</section> : null}
         {chapterAchievements.length ? <section className={styles.panel} id="achievements"><h2>{chapter ? `How to Unlock Every Chapter ${chapter.number} Achievement` : "How to Unlock Every Achievement"}</h2><p className={styles.panelLead}>Story awards follow the Chapter route. Use the timing notes and unlock steps here when you want the complete set, including replay-only outcomes.</p>{chapter?.achievementPointers.length ? <div className={styles.pointerGrid}>{chapter.achievementPointers.map((pointer) => <article key={pointer.name}><h3>{pointer.name}</h3><p><strong>Best time:</strong> {pointer.when}</p><p><strong>Watch out:</strong> {pointer.risk}</p></article>)}</div> : null}<div className={styles.guideAchievements}>{chapterAchievements.map((achievement) => <article key={achievement.name}><div><h3>{achievement.name}</h3><p>{achievement.description}</p></div><p><strong>{achievement.missable ? "Missable:" : "Story:"}</strong> {achievement.unlock}</p></article>)}</div>{chapter ? <p className={styles.sectionFollow}><Link href={`/chapters/${getChapterSlug(chapter)}#achievements`}>See these awards on the Chapter {chapter.number} route →</Link></p> : <p className={styles.sectionFollow}><Link href="/achievements">Full achievement checklist →</Link></p>}</section> : null}
         {chapter?.checkpoints.length ? <section className={styles.panel} id="checkpoints"><h2>Final Checks Before You Close Chapter {chapter.number}</h2><p className={styles.panelLead}>Confirm these while this save is still open. They are the last things that fail after a late sequence.</p><ul className={styles.checkpointList}>{chapter.checkpoints.map((checkpoint) => <li key={checkpoint}>{checkpoint}</li>)}</ul></section> : null}
+        {mobile && (
+          <section className={field.panel} id="mobile">
+            <span className={field.kicker}>Mobile walkthrough · Chapter {chapter?.number}</span>
+            <h2>{mobile.title}</h2>
+            <p>{mobile.action}</p>
+            <p>{mobile.check}</p>
+            {mobile.patch ? <Link href={`/updates#${mobile.patch}`}>Read the iOS fix →</Link> : <Link href="/achievements#platforms">Check achievement progress →</Link>}
+          </section>
+        )}
         <section className={styles.panel} id="stuck-points"><h2>Where Players Get Stuck</h2><div className={styles.steps}>{guide.steps.map((step, index) => <article key={step.title}><span>{index + 1}</span><div><h3>{step.title}</h3><p>{step.body}</p></div></article>)}</div></section>
         {/* 内页广告位 2：与上一广告位之间隔开多个完整阅读区块。 */}
         <AdSlot format="native" />
@@ -55,6 +67,7 @@ export default function GuideDetailPage({ guide }: { guide: Guide }) {
             {chapter ? <a href="#cast">Who Causes a Miss</a> : null}
             {chapterAchievements.length ? <a href="#achievements">How to Unlock Every Achievement</a> : null}
             {chapter?.checkpoints.length ? <a href="#checkpoints">Final Checks</a> : null}
+            {mobile && <a href="#mobile">Mobile walkthrough</a>}
             <a href="#stuck-points">Where Players Get Stuck</a>
             <a href="#visual-clues">Visual Clues</a>
             <a href="#faq">Questions Players Ask</a>
@@ -64,6 +77,11 @@ export default function GuideDetailPage({ guide }: { guide: Guide }) {
           <section>
             <h2>Related Pages</h2>
             <nav aria-label="Related pages">
+              {chapter && <>
+                <Link href={`/codes#chapter-${chapter.number}`}>Codes & combinations →</Link>
+                <Link href={`/puzzles#chapter-${chapter.number}`}>Step-by-step puzzle hints →</Link>
+                {chapter.number >= 4 && <Link href="/ending-explained">Ending explained →</Link>}
+              </>}
               {guide.relatedChapters.map((item) => <Link href={item.href} key={`${item.href}-${item.label}`}>{item.label} →</Link>)}
             </nav>
           </section>

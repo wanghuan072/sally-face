@@ -1,3 +1,4 @@
+import field from "@/style/common/field-notes.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import { achievements, getAchievementsByEpisode } from "@/lib/data/achievements";
@@ -13,6 +14,8 @@ import primitives from "@/style/common/primitives.module.css";
 import styles from "@/style/page/hubs/hubs.module.css";
 
 const faqs = [
+  { question: "How many achievements does the Epic edition have?", answer: "Epic lists 35 achievements. Use the chapter objectives below to plan a run, then check earned badges in your Epic account." },
+  { question: "Why is an iPhone achievement missing?", answer: "Version 1.5.55 addressed iOS unlock and sync issues. Check the installed version and your Game Center account before repeating a chapter." },
   { question: "How many achievements are in Sally Face?", answer: "The Steam version has 35 achievements, with seven associated with each Chapter." },
   { question: "Are there hidden achievements?", answer: "Yes. The table marks story-sensitive or concealed objectives with a hidden status." },
   { question: "Can I get all achievements in one playthrough?", answer: "No. Chapter One has two alternate tea outcomes, and several collectibles or skill challenges can require a Chapter replay." },
@@ -33,13 +36,12 @@ export default function AchievementsPage() {
       <JsonLd data={faqSchema(faqs)} />
       <section className={styles.hero}>
         <Image className={styles.heroImage} src="/images/walkthrough/episode-two-bathroom-surge.webp" alt="Official Chapter Two screenshot of Sal and Larry during a supernatural surge" fill loading="eager" sizes="100vw" />
-        <div className={`container ${styles.heroInner}`}><div><h1>Sally Face Achievements <span>All 35 Unlock Conditions</span></h1><p>Check every unlock in one place, then open the right Chapter for missable conversations, collectibles, codes and performance challenges.</p><div className={styles.heroActions}><a className={`${primitives.button} ${primitives.buttonPrimary}`} href="#master-table">Open master checklist ↓</a><Link className={primitives.button} href="/chapters">Chapter routes →</Link></div></div><aside className={styles.heroMeta} aria-label="Achievement guide highlights"><div><strong>35</strong><span>Steam achievements</span></div><div><strong>7</strong><span>Per Chapter</span></div><div><strong>!</strong><span>Hidden & missable</span></div></aside></div>
+        <div className={`container ${styles.heroInner}`}><div><h1>Sally Face Achievements <span>All 35 Unlock Conditions</span></h1><p>Check every unlock in one place, then open the right Chapter for missable conversations, collectibles, codes and performance challenges.</p><div className={styles.heroActions}><a className={`${primitives.button} ${primitives.buttonPrimary}`} href="#master-table">Open master checklist ↓</a><Link className={primitives.button} href="/chapters">Chapter routes →</Link><a className={primitives.button} href="#platforms">Sync help ↓</a></div></div><aside className={styles.heroMeta} aria-label="Achievement guide highlights"><div><strong>35</strong><span>Steam achievements</span></div><div><strong>7</strong><span>Per Chapter</span></div><div><strong>!</strong><span>Hidden & missable</span></div></aside></div>
       </section>
       {/* 内页广告位 1：Hero 下方。 */}
       <div className="container"><AdSlot format="responsive" /></div>
       <div className={`container ${styles.content}`}>
         <section className={styles.notice}><strong>Before you replay:</strong> Only the first achievement listed for each Chapter is unmissable. Make saves before Chapter One's tea choice and Chapter Four's guitar sequences; for Escaping Death, treat any Chapter Five game over as a failed clean attempt.</section>
-        <section className={styles.notice}><strong>Steam achievement missing in-game?</strong> Open the in-game Achievements menu and select <em>Sync</em> in its top-right corner. It refreshes the game’s achievement list against the same Steam account; then revisit the affected Chapter route only if the requirement still shows incomplete.</section>
         <section className={primitives.section} id="master-table"><SectionTitle title="All 35 Achievements & Unlock Conditions" /><AchievementTable achievements={achievements} anchorRows /></section>
         {/* 内页广告位 2：完整成就表之后。 */}
         <AdSlot format="responsive" />
@@ -51,6 +53,17 @@ export default function AchievementsPage() {
           return <article className={styles.chapterNote} id={`chapter-${number}-achievements`} key={number}><span id={`episode-${number}-achievements`} hidden /><h3>Chapter {number}: {episode ? episode.title : number}</h3><p><strong>{getAchievementsByEpisode(number).length} achievements.</strong> Plan these checks before moving on:</p><ul>{chapterNotes[number as keyof typeof chapterNotes].map((note) => <li key={note}>{note}</li>)}</ul>{episode ? <Link className={styles.chapterNoteLink} href={`/chapters/${getChapterSlug(episode)}#achievements`}>Open Chapter {number} route →</Link> : null}</article>;
           })}
           </div>
+        </section>
+        <Link className={field.ribbon} href="/ending-explained#epilogue"><small>Completion route</small>How to unlock the epilogue · Spoiler-free checklist →</Link>
+        <section className={field.panel} id="platforms">
+          <span className={field.kicker}>Achievement troubleshooting</span>
+          <h2>Did the achievement unlock in your save?</h2>
+          <p>Compare the chapter results with your platform profile. If the award appears in only one place, check the account and sync settings first. If both lists are blank for that objective, review the chapter conditions.</p>
+          <div className={field.row}><strong>Steam</strong><p>When Steam has the award but the game is missing it, open Achievements in the game and select Sync in the top-right corner. Check that you’re using the Steam account that earned it.</p></div>
+          <div className={field.row}><strong>Epic Games Store</strong><p>Epic tracks 35 achievements. A cloud save tells you where you left off. Check the achievement list separately to see which objectives earned credit.</p></div>
+          <div className={field.row}><strong>iOS · Game Center</strong><p>Check the signed-in player and the app version. <Link href="/updates#ios-1-5-55">Version 1.5.55</Link> addressed unlock and sync failures. Write down the chapter and award before trying again.</p></div>
+          <div className={field.row}><strong>Xbox & PlayStation</strong><p>Use the active Xbox profile or PlayStation trophy list to confirm credit. Match the objective to the steps in this guide, which follows the Steam order.</p></div>
+          <Link href="/guides/chapter-1-walkthrough#missables">Missing one tea outcome? Plan the alternate route →</Link>
         </section>
         <section className={primitives.section}><SectionTitle title="Achievement Questions Players Ask" /><FaqList faqs={faqs} /></section>
       </div>

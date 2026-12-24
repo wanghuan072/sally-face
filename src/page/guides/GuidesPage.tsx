@@ -1,3 +1,7 @@
+import { TopicLinks } from "@/page/reference/GuideShell";
+import { mobileNotes } from "@/data/game/mobile";
+import field from "@/style/common/field-notes.module.css";
+import { episodes } from "@/lib/data/episodes";
 import Image from "next/image";
 import Link from "next/link";
 import { getGuideCategories, getGuidesByCategoryParam, guideCategoryParam, guides } from "@/lib/data/guides";
@@ -33,6 +37,7 @@ export default function GuidesPage({ category }: { category?: string }) {
     {/* 内页广告位 1：Hero 下方。 */}
     <div className="container"><AdSlot format="responsive" /></div>
     <div className={`container ${styles.content}`}>
+      <TopicLinks />
       <section className={styles.categoryIntro} aria-labelledby="guide-categories"><h2 id="guide-categories">Browse by Chapter or Goal</h2><nav className={styles.guideFilters} aria-label="Guide categories"><Link className={!category ? styles.activeFilter : undefined} href="/guides" aria-current={!category ? "page" : undefined}>All Guides</Link>{categories.map((name) => {
         const href = `/guides?category=${guideCategoryParam(name)}`;
         const isActive = activeLabel === name;
@@ -41,6 +46,20 @@ export default function GuidesPage({ category }: { category?: string }) {
       <section className={primitives.section}><SectionTitle title={activeLabel === "All Guides" ? "Sally Face Walkthrough Guides by Chapter" : activeLabel} /><p className={styles.categoryLead}>Chapter guides keep missables, replay-only achievements, and codes in one place. Use the Chapter route when you want the story in order.</p><div className={styles.grid}>{visibleGuides.map((guide) => <GuideCard guide={guide} key={guide.slug} />)}</div></section>
       {/* 内页广告位 2：完整攻略列表之后。 */}
       <AdSlot format="responsive" />
+      <section className={field.panel} id="mobile">
+        <span className={field.kicker}>iPhone · iPad · Android</span>
+        <h2>Find your place on mobile</h2>
+        <p>Jump to the scene you’re playing. Where a fix applies to a specific iOS version, the guide lists it alongside the steps you can try on any touchscreen.</p>
+        <div className={field.frames}>
+          {episodes.map(({ number, image }) => (
+            <Link href={`/guides/chapter-${number}-walkthrough#mobile`} key={number}>
+              <Image src={image} width={320} height={180} alt="" />
+              <small>Chapter 0{number}</small>
+              <strong>{mobileNotes[number].title} →</strong>
+            </Link>
+          ))}
+        </div>
+      </section>
       <section className={styles.routeStrip}><div><p className={styles.eyebrow}>Playing for the first time?</p><h2>Start With the Chapter You’re Playing</h2><p>These guides solve one job at a time. For the story in order, begin with the Chapter route that matches your save.</p></div><Link className={primitives.button} href="/chapters">Browse all Chapters →</Link></section>
     </div>
   </main>;

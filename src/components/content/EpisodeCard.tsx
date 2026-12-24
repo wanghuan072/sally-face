@@ -25,7 +25,7 @@ export function EpisodeCard({ episode, variant = "stacked" }: { episode: Episode
         </div>
         <div className={styles.cardActions}>
           <Link className={styles.action} href={`/chapters/${chapterSlug}`}>Open Chapter route →</Link>
-          <Link className={styles.secondaryAction} href={`/chapters/${chapterSlug}#checkpoints`}>Missables & codes</Link>
+          <Link className={styles.secondaryAction} href={`/chapters/${chapterSlug}#route-checks`}>Missables & codes</Link>
         </div>
       </div>
     </article>

@@ -1,3 +1,5 @@
+import { mobileNotes } from "@/data/game/mobile";
+import field from "@/style/common/field-notes.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import type { Episode } from "@/types/game";
@@ -35,7 +37,7 @@ export default function EpisodeDetailPage({ episode }: { episode: Episode }) {
   return (
     <main id="main-content">
       <JsonLd data={[
-        articleSchema({ title: episode.seo.title, description: episode.seo.description, path, image: episode.image, datePublished: episode.releaseDate }),
+        articleSchema({ title: episode.seo.title, description: episode.seo.description, path, image: episode.image }),
         breadcrumbSchema(breadcrumbItems),
         faqSchema(episode.faqs),
       ]} />
@@ -74,6 +76,11 @@ export default function EpisodeDetailPage({ episode }: { episode: Episode }) {
           <section className={`${styles.sectionPanel} ${styles.overview}`}>
             <NumberedHeading number={1} title={`Chapter ${episode.number} Route Overview`} id="overview" />
             {episode.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            {chapterGuide && mobileNotes[episode.number] && (
+              <Link className={field.ribbon} href={`/guides/${chapterGuide.slug}#mobile`}>
+                <small>Mobile guide</small>{mobileNotes[episode.number].title} →
+              </Link>
+            )}
           </section>
 
           <section className={styles.sectionPanel}>
@@ -170,6 +177,10 @@ export default function EpisodeDetailPage({ episode }: { episode: Episode }) {
 
           <section className={styles.sectionPanel}>
             <NumberedHeading number={7} title={`Chapter ${episode.number} Puzzle Solutions & Codes`} id="puzzles" />
+            <p className={styles.sectionFollow}>
+              <Link href={`/codes#chapter-${episode.number}`}>Chapter {episode.number} codes →</Link>
+              {" · "}<Link href={`/puzzles#chapter-${episode.number}`}>Try a hint first →</Link>
+            </p>
             <p className={styles.sectionLead}>These are the answers that let the Chapter continue. If a number is right but the room will not move, the stuck-point notes are in the {chapterGuide ? <Link href={`/guides/${chapterGuide.slug}#stuck-points`}>Chapter {episode.number} Walkthrough Guide</Link> : <Link href="/guides">Walkthrough Guides</Link>}.</p>
             <div className={styles.puzzleGrid}>
               {episode.puzzles.map((puzzle) => (
@@ -200,6 +211,7 @@ export default function EpisodeDetailPage({ episode }: { episode: Episode }) {
             <details className={styles.spoiler}>
               <summary>Major spoilers — reveal the ending</summary>
               <p>{episode.ending}</p>
+              {episode.number >= 4 && <Link href="/ending-explained">The trial, finale and epilogue explained →</Link>}
             </details>
           </section>
 

@@ -1,3 +1,4 @@
+import { TopicLinks } from "@/page/reference/GuideShell";
 import Image from "next/image";
 import Link from "next/link";
 import { episodes, getChapterSlug } from "@/lib/data/episodes";
@@ -11,6 +12,8 @@ import { collectionSchema, faqSchema } from "@/seo/schema";
 import styles from "@/style/page/episodes/episodes.module.css";
 
 const faqs = [
+  { question: "Is Episode Six part of the original five chapters?", answer: "Episode Six opens Sally Face 2 after Memories and Dreams. The November gameplay preview introduced the sequel in motion. Portable Moose has yet to announce the Early Access date." },
+  { question: "Do I need a Season Pass on mobile?", answer: "Android and iOS include all five chapters. On Steam, players with Episode One can add the Season Pass for Chapters Two through Five." },
   { question: "Do I need to play the Chapters in order?", answer: "Yes. Sally Face tells one continuous story, and later Chapters assume you know earlier clues and relationships." },
   { question: "Are there collectible items in every Chapter?", answer: "Yes. Gear Boy chapters, journal pages, VHS tapes, teeth, notes and other secrets appear across the five Chapters." },
   { question: "How many Sally Face endings are there?", answer: "The original game follows one core narrative, with completion-dependent scenes and an Epilogue achievement rather than a menu of unrelated endings." },
@@ -26,6 +29,7 @@ export default function EpisodesPage() {
           <div>
             <h1>Sally Face Chapters <span>Routes, Codes & Missables</span></h1>
             <p>Play the five Chapters in order. Open a route for the next step, or the missables check before a cutoff.</p>
+            <TopicLinks />
           </div>
           <aside className={styles.heroMeta} aria-label="Chapter guide highlights"><div><strong>5</strong><span>Chapters</span></div><div><strong>35</strong><span>Steam achievements</span></div><div><strong>1</strong><span>Continuous story</span></div></aside>
         </div>
@@ -49,7 +53,7 @@ export default function EpisodesPage() {
             </section>
             <Link className={styles.promo} href="/sally-face-2">
               <Image src="/images/sally-face-2/sally-face-2-screenshot-3.webp" alt="Official Sally Face 2 preview" fill sizes="340px" />
-              <span className={styles.promoCopy}><h2>Sally Face 2</h2><span>Announced 16 Aug 2026 · date TBD →</span></span>
+              <span className={styles.promoCopy}><h2>Sally Face 2</h2><span>November gameplay preview · Episode Six →</span></span>
             </Link>
           </aside>
         </div>

@@ -38,7 +38,7 @@ export type LegalDocument = {
 };
 
 const email = siteConfig.email;
-const updated = new Date(`${siteConfig.contentUpdated}T00:00:00Z`).toLocaleDateString("en-US", {
+const updated = new Date(`${siteConfig.legalUpdated}T00:00:00Z`).toLocaleDateString("en-US", {
   month: "long",
   day: "numeric",
   year: "numeric",

@@ -275,6 +275,13 @@
   letter-spacing: 0.05em;
 }
 
+.quickAnswer p a,
+.section p a {
+  color: var(--green-bright);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .timelineItem h4 {
   margin: 0 0 5px;
   color: var(--green-bright);

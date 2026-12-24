@@ -1,3 +1,4 @@
+import { castQuestions } from "@/data/game/cast-questions";
 import Image from "next/image";
 import Link from "next/link";
 import type { Character } from "@/types/game";
@@ -14,6 +15,8 @@ import { articleSchema, breadcrumbSchema, characterPersonSchema, faqSchema } fro
 import styles from "@/style/page/characters/character-detail.module.css";
 
 export default function CharacterDetailPage({ character }: { character: Character }) {
+  const extraQuestion = castQuestions[character.slug];
+  const faqs = extraQuestion ? [...character.faqs, extraQuestion] : character.faqs;
   const profileDetails = getCharacterProfileDetails(character.slug);
   const storyDetail = getCharacterStoryDetail(character.slug);
   const path = `/characters/${character.slug}`;
@@ -25,7 +28,7 @@ export default function CharacterDetailPage({ character }: { character: Characte
         articleSchema({ title: character.seo.title, description: character.seo.description, path, image: character.image }),
         characterPersonSchema(character),
         breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Characters", path: "/characters" }, { name: character.name, path }]),
-        faqSchema(character.faqs),
+        faqSchema(faqs),
       ]} />
       <header className={styles.hero}>
         <div className="container">
@@ -91,7 +94,7 @@ export default function CharacterDetailPage({ character }: { character: Characte
           {/* 内页广告位 2：与第一广告位之间已有多段角色资料。 */}
           <AdSlot format="native" />
           <section className={styles.section} id="trivia"><h2>{character.name} Details Players Often Miss</h2><ul className={styles.trivia}>{character.trivia.map((item) => <li key={item}>{item}</li>)}</ul></section>
-          <section className={styles.section} id="faq"><h2>Questions About {character.name}</h2><FaqList faqs={character.faqs} /></section>
+          <section className={styles.section} id="faq"><h2>Questions About {character.name}</h2><FaqList faqs={faqs} /></section>
         </article>
         <aside className={styles.sidebar}>
           <section className={styles.sidePanel}><h2>On This Page</h2><nav>{character.slug === "sal-fisher" ? <a href="#mask">Mask & face explained</a> : null}{storyDetail.arc.length ? <a href="#arc">Story arc</a> : null}{storyDetail.moments.length ? <a href="#moments">Key moments</a> : null}{profileDetails.playerNotes.length ? <a href="#player-routes">Player routes</a> : null}<a href="#appearance">Appearance</a><a href="#personality">Personality</a><a href="#role">Story role</a><a href="#relationships">Relationship map</a><a href="#chapters">Chapter influence</a><a href="#trivia">Player details</a><a href="#faq">FAQ</a></nav></section>

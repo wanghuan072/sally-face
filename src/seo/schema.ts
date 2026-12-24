@@ -47,7 +47,7 @@ export function websiteSchema() {
 }
 
 export function collectionSchema(name: string, description: string, path: string, items: { name: string; path: string }[]) {
-  return { "@context": "https://schema.org", "@type": "CollectionPage", name, description, url: new URL(path, siteConfig.url).toString(), author: { "@type": "Person", name: siteConfig.author.name, url: authorUrl() }, mainEntity: { "@type": "ItemList", itemListElement: items.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.name, url: new URL(item.path, siteConfig.url).toString() })) } };
+  return { "@context": "https://schema.org", "@type": "CollectionPage", dateModified: siteConfig.contentUpdated, name, description, url: new URL(path, siteConfig.url).toString(), author: { "@type": "Person", name: siteConfig.author.name, url: authorUrl() }, mainEntity: { "@type": "ItemList", itemListElement: items.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.name, url: new URL(item.path, siteConfig.url).toString() })) } };
 }
 
 export function articleSchema(input: { title: string; description: string; path: string; image: string; datePublished?: string; dateModified?: string }) {

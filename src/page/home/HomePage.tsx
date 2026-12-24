@@ -10,7 +10,8 @@ import { episodes } from "@/lib/data/episodes";
 import { characters } from "@/lib/data/characters";
 import { achievements } from "@/lib/data/achievements";
 import { guides } from "@/lib/data/guides";
-import { siteConfig } from "@/config/site";
+import news from "@/style/page/content/news.module.css";
+import { updates } from "@/data/updates";
 import { JsonLd } from "@/seo/JsonLd";
 import { faqSchema, websiteSchema } from "@/seo/schema";
 import primitives from "@/style/common/primitives.module.css";
@@ -18,7 +19,7 @@ import cards from "@/style/content/cards.module.css";
 import styles from "@/style/page/home/home.module.css";
 
 const downloads = [
-  { icon: "PC", title: "PC / Steam", text: "Windows, macOS and Linux from the official store.", href: siteConfig.official.steam },
+  { icon: "PC", title: "PC / Steam", text: "Windows, macOS and Linux from the official store.", href: "/download" },
   { icon: "M", title: "Mobile", text: "Android on Google Play and iPhone or iPad on the App Store.", href: "/download/android" },
   { icon: "PS", title: "Consoles", text: "PlayStation, Xbox and Nintendo Switch store pages in one place.", href: "/download" },
 ];
@@ -49,6 +50,7 @@ export default function HomePage() {
             <div className={styles.heroActions}>
               <Link className={`${primitives.button} ${primitives.buttonPrimary}`} href="/chapters">Explore chapters →</Link>
               <Link className={`${primitives.button} ${primitives.buttonPurple}`} href="/characters">Meet the characters</Link>
+              <Link className={primitives.button} href="/updates">Game updates →</Link>
             </div>
           </div>
         </div>
@@ -61,9 +63,9 @@ export default function HomePage() {
         <section className={primitives.section}>
           <SectionTitle title="Find Help for Your Current Chapter" />
           <div className={styles.aboutGrid}>
-            <article><h3>Stuck on a code?</h3><p>Open the relevant Chapter for puzzle clues, codes, required conversations and the next step in the story.</p><Link href="/chapters">Browse Chapter routes →</Link></article>
+            <article><h3>Stuck on a code?</h3><p>Search by lock, room or character for a password. For a gentle hint before you see the answer, open the puzzle guide.</p><Link href="/codes">Find a code →</Link> <Link href="/puzzles">Get a hint →</Link></article>
             <article><h3>Catching a missable?</h3><p>Use the achievement list and focused guides before a choice, collectible or performance challenge can slip past you.</p><Link href="/achievements">Open achievement checklist →</Link></article>
-            <article><h3>Following a character?</h3><p>Character pages connect names, relationships and important scenes back to the Chapters where they happen.</p><Link href="/characters">Meet the characters →</Link></article>
+            <article><h3>Following a character?</h3><p>Character pages connect names, relationships and important scenes back to the Chapters where they happen.</p><Link href="/characters">Meet the characters →</Link> <Link href="/ending-explained">Ending explained →</Link></article>
           </div>
         </section>
 
@@ -104,7 +106,7 @@ export default function HomePage() {
                 <span className={styles.downloadIcon}>{download.icon}</span>
                 <h3>{download.title}</h3>
                 <p>{download.text}</p>
-                {download.href.startsWith("/") ? <Link href={download.href}>See platforms →</Link> : <a href={download.href} target="_blank" rel="noreferrer">Official store →</a>}
+                <Link href={download.href}>See platforms →</Link>
               </article>
             ))}
           </div>
@@ -117,18 +119,30 @@ export default function HomePage() {
           <div className={styles.sequel}>
             <Image className={styles.sequelImage} src="/images/sally-face-2/sally-face-2-screenshot-3.webp" alt="Official Sally Face 2 preview screenshot" fill sizes="(max-width: 768px) 100vw, 1400px" />
             <div className={styles.sequelCopy}>
-              <h2>Sally Face 2 — Release Status</h2>
-              <p>Announced August 16, 2026. The release date is still TBD. Steam Early Access comes first, starting with Episode Six, before console and mobile versions.</p>
+              <h2>Sally Face 2 · Episode Six</h2>
+              <p>Finished Memories and Dreams? The next chapter follows Sal and his friends into a world changed by the finale. See what the November gameplay preview adds to the anniversary reveal.</p>
               <div className={styles.sequelActions}>
-                <a className={`${primitives.button} ${primitives.buttonPurple}`} href={siteConfig.official.steamSequel} target="_blank" rel="noreferrer">Wishlist on Steam ↗</a>
-                <Link className={primitives.button} href="/sally-face-2">See confirmed details →</Link>
+                <Link className={`${primitives.button} ${primitives.buttonPurple}`} href="/sally-face-2#trailer">Compare previews →</Link>
+                <Link className={primitives.button} href="/sally-face-2">Release date & Early Access →</Link>
               </div>
             </div>
             <div className={styles.sequelFacts}>
-              <div className={styles.fact}><span>Announced</span><strong>16 Aug 2026</strong></div>
+              <div className={styles.fact}><span>Gameplay trailer</span><strong>20 Nov 2026</strong></div>
               <div className={styles.fact}><span>Release date</span><strong>TBD</strong></div>
-              <div className={styles.fact}><span>First drop</span><strong>Episode Six</strong></div>
+              <div className={styles.fact}><span>Opening chapter</span><strong>Episode Six</strong></div>
               <div className={styles.fact}><span>First platform</span><strong>Steam Early Access</strong></div>
+            </div>
+          </div>
+          <div className={news.digest}>
+            <SectionTitle title="Latest game updates" href="/updates" linkLabel="Full update history" />
+            <div className={news.headlines}>
+              {updates.slice(0, 3).map(({ id, date, title, tag }) => (
+                <Link key={id} href={`/updates#${id}`}>
+                  <span className={news.label}>{tag}</span>
+                  <h3>{title}</h3>
+                  <time dateTime={date}>{new Date(date).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" })} →</time>
+                </Link>
+              ))}
             </div>
           </div>
         </section>

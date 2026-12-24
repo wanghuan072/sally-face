@@ -1,3 +1,6 @@
+import field from "@/style/common/field-notes.module.css";
+import { FaqList } from "@/components/common/FaqList";
+import { getCharactersBySlugs } from "@/lib/data/characters";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -9,12 +12,19 @@ import { AdSlot } from "@/components/ads/AdSlot";
 import primitives from "@/style/common/primitives.module.css";
 import styles from "@/style/page/characters/characters.module.css";
 import { JsonLd } from "@/seo/JsonLd";
-import { collectionSchema } from "@/seo/schema";
+import { collectionSchema, faqSchema } from "@/seo/schema";
+
+const faqs = [
+  { question: "What inspired the world of Sally Face?", answer: "Steve Gabry cites life, depression, nightmares and 1990s cartoons. You can see that contrast in Addison Apartments, where a neighbor’s colorful toy collection becomes part of a murder investigation." },
+  { question: "How do the four friends investigate the supernatural?", answer: "Larry knows the building and its residents. Todd builds equipment to detect signals. Sal follows those signals, while Ash looks for evidence she can share with others." },
+];
+
+const friends = getCharactersBySlugs(["sal-fisher", "larry-johnson", "todd-morrison", "ashley-campbell"]);
 
 export default function CharactersPage() {
   return (
     <main id="main-content">
-      <JsonLd data={collectionSchema("Sally Face Characters", "Character profiles and Chapter connections for the Sally Face cast.", "/characters", characters.map((character) => ({ name: character.name, path: `/characters/${character.slug}` })))} />
+      <JsonLd data={[collectionSchema("Sally Face Characters", "Character profiles and Chapter connections for the Sally Face cast.", "/characters", characters.map((character) => ({ name: character.name, path: `/characters/${character.slug}` }))), faqSchema(faqs)]} />
       <section className={styles.hero}>
         <Image className={styles.heroImage} src="/images/scenes/steam-25.webp" alt="Sal Fisher and Larry Johnson in an official Sally Face story scene" fill loading="eager" sizes="100vw" />
         <div className={`container ${styles.heroInner}`}>
@@ -30,6 +40,20 @@ export default function CharactersPage() {
         </Suspense>
         {/* 内页广告位 2：角色列表之后。 */}
         <AdSlot format="responsive" />
+        <section className={field.panel}>
+          <span className={field.kicker}>Addison Apartments · The four friends</span>
+          <h2>One mystery, four perspectives</h2>
+          <div className={field.frames}>
+            {friends.map(({ slug, name, image }) => (
+              <Link key={slug} href={`/characters/${slug}#faq`}>
+                <Image src={image} alt="" width={320} height={180} />
+                <small>{name}</small>
+                <strong>{slug === "sal-fisher" ? "Sal’s identity" : slug === "larry-johnson" ? "Sanity’s Fall" : slug === "todd-morrison" ? "The Super Gear Boy" : "Ash’s camera"} →</strong>
+              </Link>
+            ))}
+          </div>
+        </section>
+        <FaqList faqs={faqs} />
         <section className={primitives.section}>
           <SectionTitle title="Character Guides & Chapter Connections" />
           <div className={styles.linksStrip}>

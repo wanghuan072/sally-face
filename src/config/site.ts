@@ -4,7 +4,9 @@ export const siteConfig = {
   description: "An independent Sally Face guide for Chapter routes, characters, achievements and official store links.",
   url: "https://sallyface.org",
   email: "wyong@sallyface.org",
-  contentUpdated: "2026-09-03",
+  legalUpdated: "2026-09-03",
+  contentUpdated: "2026-12-24",
+  newsUpdated: "2026-12-24",
   ogImage: "/images/og-image.png",
   author: {
     name: "Frontline Pathfinder",
@@ -16,7 +18,6 @@ export const siteConfig = {
     developer: "https://portablemoose.com/",
     pressKit: "https://portablemoose.com/sally-face-press-kit",
     sequelPressKit: "https://portablemoose.com/sally-face-2-press-kit",
-    sequelTeaser: "https://www.youtube.com/watch?v=leSw63-Oh6Q",
     youtube: "https://www.youtube.com/portablemoose",
     steam: "https://store.steampowered.com/app/541570/Sally_Face__Episode_One/",
     steamComplete: "https://store.steampowered.com/bundle/12482/Sally_Face__COMPLETE_GAME/",

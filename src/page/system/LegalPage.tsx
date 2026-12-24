@@ -19,7 +19,7 @@ function formatDate(iso: string) {
 export default function LegalPage({ slug }: { slug: string }) {
   const page = legalPages[slug];
   if (!page) notFound();
-  const effective = formatDate(siteConfig.contentUpdated);
+  const effective = formatDate(siteConfig.legalUpdated);
 
   return (
     <main id="main-content">

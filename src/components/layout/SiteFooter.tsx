@@ -10,7 +10,7 @@ export function SiteFooter() {
       <div className={`container ${styles.grid}`}>
         <div>
           <Link className={styles.logo} href="/"><Image src="/images/site-mark-v2.png" alt="" width={42} height={42} /><span>Sally Face</span></Link>
-          <p className={styles.blurb}>Independent Sally Face guides for Chapters, characters, achievements and official store links. Edited by <Link href={siteConfig.author.path}>{siteConfig.author.name}</Link>.</p>
+          <p className={styles.blurb}>Independent Sally Face guides for Chapters, characters, achievements and game updates. Edited by <Link href={siteConfig.author.path}>{siteConfig.author.name}</Link>.</p>
         </div>
         <div>
           <p className={styles.heading}>Quick links</p>
@@ -22,7 +22,6 @@ export function SiteFooter() {
           <p className={styles.heading}>More guides</p>
           <nav className={styles.links} aria-label="More guide links">
             {footerNavigation.slice(4).map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
-            <a href={siteConfig.official.developer} target="_blank" rel="noreferrer">Portable Moose ↗</a>
           </nav>
         </div>
         <div>
