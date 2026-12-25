@@ -4,7 +4,6 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { FaqList } from "@/components/common/FaqList";
 import { SectionTitle } from "@/components/common/SectionTitle";
-import { AdSlot } from "@/components/ads/AdSlot";
 import { JsonLd } from "@/seo/JsonLd";
 import { faqSchema } from "@/seo/schema";
 import primitives from "@/style/common/primitives.module.css";
@@ -52,8 +51,6 @@ export default function DownloadPage() {
         <Image className={styles.heroImage} src="/images/characters/sal-fisher-official.webp" alt="Official close-up of Sal Fisher for the download platform guide" fill loading="eager" sizes="100vw" />
         <div className={`container ${styles.heroInner}`}><div><h1>Sally Face Download — <span>PC, Mobile & Console Editions</span></h1><p>Buying your first copy or picking up where Chapter One ended? Compare the Steam editions, check mobile requirements and find the right version for your device.</p><div className={styles.heroActions}><a className={`${primitives.button} ${primitives.buttonPrimary}`} href="#editions">Compare editions ↓</a><Link className={primitives.button} href="/download/android">Android & APK guide →</Link></div></div><aside className={styles.heroMeta} aria-label="Download guide highlights"><div><strong>10</strong><span>Storefronts covered</span></div><div><strong>PC</strong><span>Steam, Epic, GOG & more</span></div><div><strong>Mobile</strong><span>All five chapters</span></div></aside></div>
       </section>
-      {/* 内页广告位 1：Hero 下方。 */}
-      <div className="container"><AdSlot format="responsive" /></div>
       <div className={`container ${styles.content}`}>
         <section id="editions" className={field.panel}>
           <span className={field.kicker}>Steam · Buying guide</span>
@@ -82,8 +79,6 @@ export default function DownloadPage() {
           </section>
         </div>
         <section className={primitives.section}><SectionTitle title="Where to get Sally Face" /><p className={styles.categoryLead}>Find your store below or read the <a href="#epic">Epic edition notes</a>. The game is rated M for Mature by the ESRB.</p><div className={styles.platformGrid}>{platforms.map((platform) => <article className={styles.platformCard} key={platform.label}><span className={styles.eyebrow}>{platform.note}</span><h3>{platform.label}</h3><p>{platform.detail}</p><a href={platform.href} target="_blank" rel="noreferrer">Official store →</a></article>)}</div></section>
-        {/* 内页广告位 2：官方平台列表之后。 */}
-        <AdSlot format="responsive" />
         <section className={primitives.section}><SectionTitle title="What Each Edition Includes" /><div className={styles.editionGrid}>{editions.map((edition) => <article className={styles.requirement} key={edition.title}><h3>{edition.title}</h3><p>{edition.detail}</p></article>)}</div><p className={styles.categoryLead}><a href={siteConfig.official.steamComplete} target="_blank" rel="noreferrer">Steam Complete Game bundle ↗</a> · <a href={siteConfig.official.pressKit} target="_blank" rel="noreferrer">Portable Moose Press Kit ↗</a></p></section>
         <section className={primitives.section}><SectionTitle title="Sally Face System Requirements" /><div className={styles.requirements}><article className={styles.requirement}><h3>Windows minimum (Steam)</h3><ul><li>Windows 10</li><li>x64 processor with SSE2 support</li><li>4 GB RAM</li><li>DirectX 11-capable graphics</li><li>600 MB available storage</li></ul></article><article className={styles.requirement}><h3>Mac & Linux minimum (Steam)</h3><ul><li>macOS X 10.8, or Ubuntu 14.04.5 LTS</li><li>Apple Silicon / x64 SSE2 on Mac; 2 GHz on Linux</li><li>4 GB RAM</li><li>Metal-capable Intel or AMD graphics on Mac</li><li>600 MB available storage</li></ul></article></div><p className={styles.categoryLead}>Steam is the source for the figures above. GOG’s Windows listing currently asks for 4 GB of storage. iOS needs version 15.6 or later; set aside about 1 GB on iPhone or iPad.</p></section>
         <section className={primitives.section}><SectionTitle title="Start Playing With the Right Page" /><div className={styles.guideGrid}><Link className={styles.guideCard} href="/chapters"><span className={styles.eyebrow}>Story order</span><h3>Start Chapter One</h3><p>Follow every Chapter with codes, items and missable moments in context.</p><span>Open Chapter routes →</span></Link><Link className={styles.guideCard} href="/achievements"><span className={styles.eyebrow}>Completion route</span><h3>Track all 35 achievements</h3><p>Steam’s 35-achievement list is documented here. Console and mobile trophy sets can differ.</p><span>Open achievement checklist →</span></Link><Link className={styles.guideCard} href="/sally-face-2"><span className={styles.eyebrow}>Sequel</span><h3>Sally Face 2 status</h3><p>Compare the November gameplay trailer with the August reveal and check the plans for Episode Six.</p><span>Open Sally Face 2 →</span></Link></div></section>

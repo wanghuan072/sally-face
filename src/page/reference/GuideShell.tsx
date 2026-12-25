@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { AdSlot } from "@/components/ads/AdSlot";
 import { AuthorByline } from "@/components/common/AuthorByline";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { FaqList } from "@/components/common/FaqList";
@@ -57,7 +56,6 @@ export function GuideShell({ mode, faqs, sections, children }: {
         </div>
       </div>
     </header>
-    <div className="container"><AdSlot format="responsive" /></div>
     <div className={`container ${styles.layout}`}>
       <nav className={styles.index} aria-label="On this page">
         <strong>{mode === "ending" ? "Reading order" : "Jump to chapter"}</strong>
@@ -66,7 +64,7 @@ export function GuideShell({ mode, faqs, sections, children }: {
       </nav>
       <div className={styles.body}>{children}</div>
     </div>
-    <div className="container"><AdSlot format="responsive" />
+    <div className="container">
       <section className={styles.faq} id="faq"><h2>{label} · Common questions</h2><FaqList faqs={faqs} /></section>
     </div>
   </main>;

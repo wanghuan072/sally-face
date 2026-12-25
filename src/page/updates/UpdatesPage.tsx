@@ -1,7 +1,6 @@
 import news from "@/style/page/content/news.module.css";
 import Image from "next/image";
 import Link from "next/link";
-import { AdSlot } from "@/components/ads/AdSlot";
 import { AuthorByline } from "@/components/common/AuthorByline";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { siteConfig } from "@/config/site";
@@ -43,7 +42,6 @@ export default function UpdatesPage() {
           </div>
         </div>
       </header>
-      <div className="container"><AdSlot format="responsive" /></div>
       <div className={`container ${styles.layout}`}>
         <section>
           <h2>2026 update history</h2>
@@ -81,7 +79,6 @@ export default function UpdatesPage() {
           </section>
         </aside>
       </div>
-      <div className="container"><AdSlot format="responsive" /></div>
     </main>
   );
 }
